@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile, combat career statistics, and touch/weapon preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated Firebase UID" },
+        "callsign": { "type": "string", "description": "Player tactical callsign (3-20 chars)" },
+        "preferredWeapon": {
+          "type": "string",
+          "enum": ["M416", "AKM", "UMP45", "AWM"],
+          "description": "Default primary weapon loadout"
+        },
+        "sensitivity": { "type": "number", "description": "Touch camera look sensitivity (0.2 to 3.0)" },
+        "matchesPlayed": { "type": "integer", "description": "Total matches played" },
+        "wins": { "type": "integer", "description": "Total Chicken Dinner / Victory Royales" },
+        "kills": { "type": "integer", "description": "Total career eliminations" },
+        "totalDamage": { "type": "integer", "description": "Total career damage dealt" },
+        "rankPoints": { "type": "integer", "description": "Seasonal tier rank points" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "callsign",
+        "preferredWeapon",
+        "sensitivity",
+        "matchesPlayed",
+        "wins",
+        "kills",
+        "totalDamage",
+        "rankPoints",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII season leaderboard entry for ranked comparison.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "callsign": { "type": "string" },
+        "season": { "type": "string", "enum": ["S1"] },
+        "wins": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "rankPoints": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "callsign", "season", "wins", "kills", "matchesPlayed", "rankPoints", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Multiplayer matchmaking room supporting up to 16 players with AI bot backfill.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "SQUAD_ARENA"] },
+        "mapName": { "type": "string", "enum": ["ERANGEL_OUTPOST", "MIRAMAR_RUINS"] },
+        "status": { "type": "string", "enum": ["waiting", "active", "finished"] },
+        "memberUids": { "type": "array", "description": "Bounded array of joined player UIDs (max 16)" },
+        "humanCount": { "type": "integer" },
+        "botCount": { "type": "integer" },
+        "maxPlayers": { "type": "integer" },
+        "zoneSeed": { "type": "integer" },
+        "winnerId": { "type": "string" },
+        "winnerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hostId",
+        "mode",
+        "mapName",
+        "status",
+        "memberUids",
+        "humanCount",
+        "botCount",
+        "maxPlayers",
+        "zoneSeed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchPlayerState": {
+      "title": "MatchPlayerState",
+      "description": "Live 3D position, look angles, health, weapon, and combat state of a human player in a match.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "callsign": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "yaw": { "type": "number" },
+        "pitch": { "type": "number" },
+        "hp": { "type": "integer" },
+        "armor": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "alive": { "type": "boolean" },
+        "firing": { "type": "boolean" },
+        "crouching": { "type": "boolean" },
+        "weapon": { "type": "string", "enum": ["M416", "AKM", "UMP45", "AWM"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "roomId",
+        "callsign",
+        "memberUids",
+        "x",
+        "y",
+        "z",
+        "yaw",
+        "pitch",
+        "hp",
+        "armor",
+        "kills",
+        "alive",
+        "firing",
+        "crouching",
+        "weapon",
+        "updatedAt"
+      ]
+    },
+    "MatchHitEvent": {
+      "title": "MatchHitEvent",
+      "description": "Immutable hit event sent by an attacker to a human target inside a match.",
+      "type": "object",
+      "properties": {
+        "attackerId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "damage": { "type": "integer" },
+        "weapon": { "type": "string", "enum": ["M416", "AKM", "UMP45", "AWM"] },
+        "headshot": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attackerId", "targetId", "roomId", "memberUids", "damage", "weapon", "headshot", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated player profile and career stats."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public season S1 leaderboard stats without PII."
+    },
+    "/match_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Multiplayer matchmaking lobbies and active match metadata."
+    },
+    "/match_rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/MatchPlayerState" },
+      "description": "Real-time 3D player state synchronized across room members."
+    },
+    "/match_rooms/{roomId}/hits/{hitId}": {
+      "schema": { "$ref": "#/entities/MatchHitEvent" },
+      "description": "Immutable combat hit notifications targeting human players."
+    }
+  }
+}

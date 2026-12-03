@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Apex Drop</string>
+    <string name="app_title_caps">APEX DROP</string>
+    <string name="season_badge">SEASON 01 • TACTICAL 3D ARENA</string>
+    <string name="auth_subtitle">Drop into a 16-player 3D battleground with live matchmaking and smart AI combat bots.</string>
+    <string name="feature_3d_combat">3D OpenGL\nArena</string>
+    <string name="feature_matchmaking">Live Cloud\nMatchmaking</string>
+    <string name="feature_ai_bots">Adaptive\nAI Bots</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="cd_hero_banner">Apex Drop battle royale tactical artwork</string>
+    <string name="nav_deploy">Deploy</string>
+    <string name="nav_armory">Armory</string>
+    <string name="nav_rankings">Rankings</string>
+    <string name="find_match">FIND MATCH</string>
+    <string name="deploy_now">DEPLOY NOW (FILL WITH BOTS)</string>
+    <string name="cancel_matchmaking">CANCEL</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="cd_sign_out">Sign out of Google account</string>
+    <string name="save_loadout">SAVE LOADOUT</string>
+    <string name="cd_exit_match">Exit battle to lobby</string>
+    <string name="return_to_lobby">RETURN TO LOBBY</string>
+</resources>

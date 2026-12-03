@@ -1,0 +1,6 @@
+{
+  "name": "Apex Drop",
+  "description": "3D tactical battle royale shooter featuring high-fidelity 3D OpenGL ES graphics, Firebase multiplayer matchmaking, AI combat bots, and responsive touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
